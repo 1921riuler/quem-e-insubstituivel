@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quem é insubstituível</title>
+<meta name="description" content="O saldo de gols dos times da Série A com e sem cada titular habitual, de 2022 a 2026. Quanto custa um desfalque e se dá para apontar quem é insubstituível.">
+<meta name="claude:search" content="Quem é insubstituível no Brasileirão Série A 2022 a 2026: saldo de gols com e sem cada titular habitual, custo de um desfalque por posição (goleiro, defensor, meio-campista, atacante), desfalque por lesão ou suspensão contra banco, estabilidade do efeito de um ano para o outro, times que mais sofreram com desfalques. Dados da API-Football.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1210;--surface:#141d1a;--line:#26332e;--fg:#eaf1ee;--muted:#9bada6;--accent:#43c493;--hot:#ff8f6b;--warn:#f2c14e;--away:#6ea8ff;
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding-top:18px}
+.topo a{color:var(--muted);text-decoration:none}
+header h1{font-size:clamp(34px,5vw,52px);max-width:26ch;margin-top:18px}
+header p,.intro{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:22px}
+.kpis b{display:block;font:700 44px/1 var(--display)}
+.kpis span{font-size:14px;color:var(--muted);max-width:28ch;display:block}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
+@media(max-width:900px){.duas{grid-template-columns:minmax(0,1fr)}}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.painel h3{font-size:24px}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px var(--body);fill:var(--muted)}
+.barras{display:grid;gap:3px;margin-top:16px}
+.br{display:grid;grid-template-columns:250px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;padding:2px 0}
+.br .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .n small{color:var(--muted)}
+.br.br-br .n{color:var(--accent);font-weight:600}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.trilho{position:relative;height:18px}
+.trilho .bar{position:absolute;top:3px;height:12px;border-radius:3px}
+.trilho .ci{position:absolute;top:8px;height:2px;background:var(--fg);opacity:.5}
+.trilho .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--fg);opacity:.45}
+.eixo{display:grid;grid-template-columns:250px minmax(0,1fr) 56px;gap:10px;font-size:12px;color:var(--muted)}
+.eixo div{display:flex;justify-content:space-between}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px;align-items:center}
+.filtros select,.filtros input{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:14px var(--body)}
+.filtros input{width:200px}
+.contagem{font-size:14px;color:var(--muted);margin-left:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px var(--body);color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.e,td.e{text-align:left}
+td small{color:var(--muted)}
+tr.br-br td{background:rgba(67,196,147,.07)}
+.mais{margin-top:12px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 14px;font:14px var(--body);cursor:pointer}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--fg)}
+.pill.ok{background:rgba(67,196,147,.2);color:var(--accent)}.pill.ruim{background:rgba(255,143,107,.18);color:var(--hot)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:1100px){.tres{grid-template-columns:minmax(0,1fr)}}
+.lista{font-size:14px}.lista td{padding:6px 4px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(min-width:601px){.br,.eixo{grid-template-columns:300px minmax(0,1fr) 48px}}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.mini div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.mini b{display:block;font:700 28px/1 var(--display)}
+.mini span{font-size:13px;color:var(--muted)}
+.seg{display:inline-block;height:10px;border-radius:2px;vertical-align:middle}
+.nota{color:var(--muted);font-size:14px;max-width:80ch}
+.texto p{max-width:80ch}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
+  <h1>Perder titulares custa gols, mas os dados não apontam nenhum insubstituível</h1>
+  <p>Em cada jogo da Série A de 2022 a 2026, quais titulares habituais ficaram fora e o que aconteceu com o saldo de gols do time, descontando a força dos dois times e o mando. A pergunta é dupla: quanto custa um desfalque, e dá para dizer que algum jogador vale mais que os outros da posição dele?</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Quanto custa um titular fora</h2>
+  <p class="intro">Efeito médio, no saldo de gols por jogo, de um titular habitual que não começou a partida. A barra é a estimativa; a linha fina, a faixa de 90%. Desfalque é quem nem foi relacionado ou constava como lesionado ou suspenso; banco é quem foi relacionado e começou entre os reservas.</p>
+  <div class="duas">
+   <div class="painel"><h3>Por posição</h3><p class="sub">Todos os motivos juntos</p><div class="barras" id="pos"></div><div class="eixo" id="eixo-pos"></div></div>
+   <div class="painel"><h3>Por posição e motivo</h3><p class="sub">Desfalque e banco separados</p><div class="barras" id="posmot"></div><div class="eixo" id="eixo-posmot"></div></div>
+  </div>
+  <p class="nota" id="leitura-pos"></p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>E o jogador, faz diferença sozinho?</h2>
+  <p class="intro">Se um jogador fosse insubstituível, o time dele cairia mais sem ele do que a média da posição, e isso se repetiria de um ano para o outro. Três testes.</p>
+  <div class="tres">
+   <div class="painel"><h3>Prever placares</h3><p class="sub">Erro fora da amostra (validação cruzada, 10 partes) · menor é melhor</p><div class="mini" id="cv"></div><p class="nota" id="cv-txt"></p></div>
+   <div class="painel"><h3>Repetir no ano seguinte</h3><p class="sub">Mesmo jogador, temporadas seguidas, 4 ou mais jogos fora em cada</p><div class="mini" id="estab"></div><p class="nota" id="estab-txt"></p></div>
+   <div class="painel"><h3>Bater com a nota</h3><p class="sub">Efeito próprio do jogador, por faixa de nota média como titular</p><div class="scroll"><table id="nota" class="lista"></table></div><p class="nota" id="nota-txt"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Com e sem, jogador a jogador</h2>
+  <p class="intro">Saldo médio do time nos jogos que o jogador começou e nos que ficou fora, sem nenhum ajuste, e a estimativa do modelo (média da posição mais o efeito próprio do jogador, encolhido). As diferenças brutas parecem grandes porque misturam adversário, mando e acaso; a estimativa mostra quanto delas sobra.</p>
+  <div class="filtros"><select id="f-ano"></select><select id="f-time"><option value="">Todos os times</option></select><select id="f-ord"><option value="bruto">Maior queda bruta (3+ jogos fora)</option><option value="efeito">Menor estimativa</option><option value="fora">Mais jogos fora</option></select><span class="contagem" id="contagem"></span></div>
+  <div class="scroll"><table id="jog"></table></div>
+  <button class="mais" id="mais">Mostrar mais</button>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Quem mais sofreu com desfalques</h2>
+  <p class="intro">Titulares habituais fora por jogo e o custo estimado no saldo de gols da temporada, somando o efeito de cada ausência. Em pontos, pela relação entre saldo e pontos na Série A.</p>
+  <div class="filtros"><select id="f-ano-t"></select></div>
+  <div class="scroll"><table id="times" style="max-width:820px"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap texto">
+  <h2>Como funciona</h2>
+  <p><b>Dados.</b> Quem começou e quem entrou em cada jogo da Série A de 2022 a 2026, com a posição, e a lista de lesionados e suspensos por jogo, da API-Football. Só medidas derivadas são publicadas.</p>
+  <p><b>Titular habitual.</b> Quem começou pelo menos <span id="crit-n"></span> jogos e <span id="crit-f"></span> dos jogos do time na temporada. Ele só conta como fora entre o primeiro e o último jogo que começou pelo time na temporada, para não contar como ausência o período antes da chegada ou depois da venda. A API não tem a lista de lesionados da Série A em 2022 e 2023; nesses anos, desfalque é só quem não foi relacionado.</p>
+  <p><b>Modelo.</b> O saldo de cada jogo é explicado pelo mando, pela força de cada time na temporada (com os titulares habituais), pelo número de titulares fora em cada posição e por um efeito próprio de cada jogador, encolhido para zero. O tamanho do encolhimento foi escolhido pela validação cruzada; quanto mais encolhido, menos o modelo confia no efeito individual. Faixas de 90% com erros-padrão robustos.</p>
+  <p><b>Limites.</b> Ficar no banco não é aleatório: técnicos poupam titulares contra adversários mais fracos ou antes de jogos de copa, e jogadores em má fase perdem a vaga. O desfalque por lesão ou suspensão é mais próximo de um acaso, mas também tem sua seleção (quem joga mais se machuca mais). O modelo não sabe quem entrou no lugar.</p>
+  <p class="nota">Código e método: <a href="https://github.com/1921riuler/base-futebol-br/tree/main/analises/insubstituiveis">base-futebol-br/analises/insubstituiveis</a>.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Dados: API-Football (escalações, placares, lesões e suspensões). <a href="https://1921riuler.github.io/">Outros projetos</a>.</div>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 0) => v == null ? '–' : (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (v, d = 0) => v == null ? '–' : num(v * 100, d) + '%';
+const sg = (v, d = 2) => v == null ? '–' : (v >= 0.5 * 10 ** -d ? '+' : '') + num(v, d);
+const dataBR = s => s ? s.split('-').reverse().join('/') : '';
+const Z = 1.645;
+let D, mostrar = 25;
+
+function barras(el, eixo, L, rotulo, lo = -0.6, hi = 0.3) {
+  const w = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
+  $(el).innerHTML = L.map(x => { const a = Math.min(w(0), w(x.efeito)), b = Math.max(w(0), w(x.efeito));
+    return `<div class="br" style="grid-template-columns:190px minmax(0,1fr) 56px"><div class="n">${rotulo(x)}</div><div class="trilho"><div class="zero" style="left:${w(0)}%"></div>
+      <div class="bar" style="left:${a}%;width:${b - a}%;background:${x.efeito < 0 ? 'var(--hot)' : 'var(--accent)'}"></div>
+      <div class="ci" style="left:${w(x.efeito - Z * x.ep)}%;width:${w(x.efeito + Z * x.ep) - w(x.efeito - Z * x.ep)}%"></div></div><div class="v">${sg(x.efeito)}</div></div>`; }).join('');
+  $(eixo).style.gridTemplateColumns = '190px minmax(0,1fr) 56px';
+  $(eixo).innerHTML = `<span></span><div><span>${sg(lo, 1)} gol</span><span>0</span><span>${sg(hi, 1)}</span></div><span></span>`;
+}
+
+const mediaPos = () => { const P = D.posicao, tot = P.reduce((s, x) => s + x.ausencias, 0); return P.reduce((s, x) => s + x.efeito * x.ausencias, 0) / tot; };
+
+function cabecalho() {
+  const e = D.estabilidade;
+  $('atualizado').textContent = 'Atualizado em ' + dataBR(D.atualizado);
+  $('kpis').innerHTML = [
+    [num(D.jogos), 'jogos da Série A de 2022 a 2026, com quem começou cada um'],
+    [sg(mediaPos()), 'gol de saldo por jogo, em média, para cada titular habitual fora'],
+    [num(D.ausencias_total / D.jogos / 2, 1), 'titulares habituais fora por time, em média, a cada jogo'],
+    [num(e.correlacao, 2), 'correlação do efeito próprio de um jogador de um ano para o outro'],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('crit-n').textContent = D.criterio.min_inicios;
+  $('crit-f').textContent = pct(D.criterio.fracao);
+}
+
+function posicoes() {
+  barras('pos', 'eixo-pos', D.posicao, x => `${esc(x.posicao)} <small>${num(x.ausencias)}</small>`);
+  barras('posmot', 'eixo-posmot', D.posicao_motivo, x => `${esc(x.posicao)} · ${x.motivo} <small>${num(x.ausencias)}</small>`);
+  const m = mediaPos(), def = D.posicao.find(x => x.posicao === 'Defensor');
+  $('leitura-pos').textContent = `Cada titular habitual fora custa, em média, ${sg(m)} gol de saldo por jogo, cerca de ${num(-m * D.pontos_por_gol * 38, 1)} pontos se faltasse a temporada inteira. A estimativa mais precisa é a dos defensores (${sg(def.efeito)}), a posição com mais ausências. Goleiro e atacante parecem custar mais, mas com faixas largas: goleiros quase nunca saem. Desfalque e banco custam quase o mesmo. Os números pequenos ao lado de cada posição são as ausências que entram na barra.`;
+}
+
+function testes() {
+  const best = D.cv.reduce((a, b) => b.erro < a.erro ? b : a);
+  $('cv').innerHTML = [[D.cv_sem_ausencias, 'sem contar ausências'], [D.cv_so_posicao, 'titulares fora por posição'], [best.erro, 'posição + efeito de cada jogador']]
+    .map(([v, r]) => `<div><b>${num(v, 3)}</b><span>${r}</span></div>`).join('');
+  $('cv-txt').textContent = best.erro >= D.cv_so_posicao
+    ? 'Contar quantos titulares de cada posição estão fora melhora a previsão. Acrescentar um efeito próprio para cada jogador não melhora: o melhor encolhimento foi o mais forte testado, que leva o efeito individual quase a zero.'
+    : 'Contar quantos titulares de cada posição estão fora melhora a previsão. O efeito próprio de cada jogador melhora muito pouco, e só depois de bem encolhido.';
+  const e = D.estabilidade;
+  $('estab').innerHTML = `<div><b>${num(e.correlacao, 2)}</b><span>correlação · ${num(e.pares)} pares de temporadas</span></div><div><b>${num(e.ic90[0], 2)} a ${num(e.ic90[1], 2)}</b><span>faixa de 90%</span></div>`;
+  $('estab-txt').textContent = 'Quem "fez falta" num ano não fez mais falta que a média no ano seguinte. Se o efeito fosse do jogador, ele se repetiria.';
+  const Q = D.nota.quartis;
+  $('nota').innerHTML = '<tr><th class="e">Nota média</th><th>Jogadores</th><th>Efeito próprio</th></tr>' +
+    Q.map(q => `<tr><td class="e">${num(q.faixa[0], 2)} a ${num(q.faixa[1], 2)}</td><td>${num(q.n)}</td><td>${sg(q.efeito_medio, 3)}</td></tr>`).join('');
+  $('nota-txt').textContent = 'Nem os jogadores de nota mais alta fazem mais falta que os outros da posição, numa medida que o placar consiga separar do acaso.';
+}
+
+function jogadores() {
+  const ano = +$('f-ano').value, t = $('f-time').value, o = $('f-ord').value;
+  const L = D.jogadores.filter(x => x.ano === ano && (!t || x.time === t) && x.fora >= 1);
+  const queda = x => x.saldo_com != null && x.saldo_sem != null && x.fora >= 3 ? x.saldo_com - x.saldo_sem : -99;
+  L.sort(o === 'efeito' ? (a, b) => a.efeito - b.efeito : o === 'fora' ? (a, b) => b.fora - a.fora : (a, b) => queda(b) - queda(a));
+  $('contagem').textContent = `${num(L.length)} titulares habituais com algum jogo fora`;
+  $('jog').innerHTML = '<tr><th class="e">Jogador</th><th class="e">Time</th><th class="e">Posição</th><th>Começou</th><th>Fora <small>desf. · banco</small></th><th>Nota</th><th>Saldo com</th><th>Saldo sem</th><th>Diferença bruta</th><th>Estimativa</th></tr>' +
+    L.slice(0, mostrar).map(x => `<tr><td class="e">${esc(x.jogador)}</td><td class="e">${esc(x.time)}</td><td class="e"><small>${esc(x.posicao)}</small></td><td>${x.inicios}</td>
+      <td>${x.fora} <small>${x.desfalque} · ${x.banco}</small></td><td>${num(x.nota, 2)}</td><td>${sg(x.saldo_com)}</td><td>${sg(x.saldo_sem)}</td><td>${x.saldo_sem == null || x.saldo_com == null ? '–' : sg(x.saldo_sem - x.saldo_com)}</td><td><b>${sg(x.efeito)}</b></td></tr>`).join('');
+  $('mais').style.display = L.length > mostrar ? '' : 'none';
+}
+
+function times() {
+  const ano = +$('f-ano-t').value, L = D.times.filter(x => x.ano === ano).sort((a, b) => a.custo_gols - b.custo_gols);
+  $('times').innerHTML = '<tr><th class="e">Time</th><th>Jogos</th><th>Titulares fora</th><th>Por jogo</th><th>Custo em gols</th><th>Em pontos</th></tr>' +
+    L.map(x => `<tr><td class="e">${esc(x.time)}</td><td>${x.jogos}</td><td>${x.ausencias}</td><td>${num(x.ausencias_por_jogo, 1)}</td><td>${sg(x.custo_gols, 1)}</td><td>${sg(x.custo_gols * D.pontos_por_gol, 1)}</td></tr>`).join('');
+}
+
+fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  D = d;
+  const anos = [...new Set(D.jogadores.map(x => x.ano))].sort((a, b) => b - a);
+  for (const id of ['f-ano', 'f-ano-t']) $(id).innerHTML = anos.map(a => `<option>${a}</option>`).join('');
+  const preencheTimes = () => { const ts = [...new Set(D.jogadores.filter(x => x.ano === +$('f-ano').value).map(x => x.time))].sort((a, b) => a.localeCompare(b, 'pt'));
+    $('f-time').innerHTML = '<option value="">Todos os times</option>' + ts.map(t => `<option>${esc(t)}</option>`).join(''); };
+  preencheTimes();
+  $('f-ano').addEventListener('change', () => { mostrar = 25; preencheTimes(); jogadores(); });
+  $('f-time').addEventListener('change', () => { mostrar = 25; jogadores(); });
+  $('f-ord').addEventListener('change', jogadores);
+  $('mais').addEventListener('click', () => { mostrar += 50; jogadores(); });
+  $('f-ano-t').addEventListener('change', times);
+  cabecalho(); posicoes(); testes(); jogadores(); times();
+});
+</script>
+<script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
