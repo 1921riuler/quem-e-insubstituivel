@@ -81,20 +81,53 @@ tr.br-br td{background:rgba(67,196,147,.07)}
   <div class="kpis" id="kpis"></div>
  </div>
 </header>
-<!--compartilhar-->
+<!--publicacao-->
 <style>
-#compartilhar{background:#0b1210;border-top:1px solid #26332e;padding:40px 16px;color:#eaf1ee;font-family:Inter,system-ui,sans-serif}
-#compartilhar .cp{max-width:1000px;margin:0 auto}
-#compartilhar h2{font-family:'Barlow Condensed',Inter,sans-serif;font-size:2rem;margin:0 0 6px;color:#eaf1ee}
-#compartilhar p{color:#9bada6;margin:0 0 22px;line-height:1.5}
-#compartilhar .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-#compartilhar figure{margin:0;background:#141d1a;border:1px solid #26332e;border-radius:10px;overflow:hidden}
-#compartilhar img{display:block;width:100%;height:auto}
-#compartilhar a.bx{display:block;text-align:center;padding:9px;color:#43c493;text-decoration:none;font-size:.9rem;border-top:1px solid #26332e}
-#compartilhar a.bx:hover{background:#1b2723}
+#publicacao{background:#0b1210;border-bottom:1px solid #26332e;padding:36px 16px;color:#eaf1ee;font-family:Inter,system-ui,sans-serif}
+#publicacao .pb{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+#publicacao .post{flex:0 1 460px;width:100%;max-width:460px;background:#141d1a;border:1px solid #26332e;border-radius:14px;overflow:hidden}
+#publicacao .ph{display:flex;align-items:center;gap:10px;padding:10px 14px}
+#publicacao .av{width:32px;height:32px;border-radius:50%;background:#43c493;color:#0b1210;display:grid;place-items:center;font-weight:700;font-family:'Barlow Condensed',Inter,sans-serif}
+#publicacao .ph b{font-size:.92rem}#publicacao .ph span{color:#9bada6;font-size:.8rem;margin-left:auto}
+#publicacao .car{position:relative}
+#publicacao .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#publicacao .trk::-webkit-scrollbar{display:none}
+#publicacao .trk img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;display:block}
+#publicacao .nv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(11,18,16,.75);color:#eaf1ee;font-size:1.2rem;cursor:pointer}
+#publicacao .nv:hover{background:#43c493;color:#0b1210}#publicacao .nv[hidden]{display:none}
+#publicacao .pv{left:8px}#publicacao .nx{right:8px}
+#publicacao .ct{position:absolute;top:10px;right:10px;background:rgba(11,18,16,.75);border-radius:12px;padding:2px 9px;font-size:.78rem}
+#publicacao .dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
+#publicacao .dots i{width:7px;height:7px;border-radius:50%;background:#26332e}#publicacao .dots i.on{background:#43c493}
+#publicacao .side{flex:1 1 280px;min-width:260px}
+#publicacao h2{font-family:'Barlow Condensed',Inter,sans-serif;font-size:2rem;margin:0 0 10px}
+#publicacao .leg{color:#eaf1ee;line-height:1.6;margin:0 0 12px}
+#publicacao .tags{color:#43c493;font-size:.9rem;margin:0 0 14px}
+#publicacao .dica{color:#9bada6;font-size:.85rem;margin:0}
+#lbx{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+#lbx.on{display:flex}#lbx img{max-height:96vh;max-width:96vw}
 </style>
-<section id="compartilhar"><div class="cp"><h2>O resultado em gráficos</h2><p>Os principais achados desta análise, um por quadro. Clique para ampliar. Pode baixar e compartilhar, citando a fonte (1921riuler.github.io).</p><div class="cg"><figure><a href="compartilhar/1_desfalque.png" target="_blank" rel="noopener"><img src="compartilhar/1_desfalque.png" loading="lazy" alt="Cartão 1 de 2 para compartilhar"></a><a class="bx" href="compartilhar/1_desfalque.png" download>Baixar imagem</a></figure><figure><a href="compartilhar/2_ruido.png" target="_blank" rel="noopener"><img src="compartilhar/2_ruido.png" loading="lazy" alt="Cartão 2 de 2 para compartilhar"></a><a class="bx" href="compartilhar/2_ruido.png" download>Baixar imagem</a></figure></div></div></section>
-<!--/compartilhar-->
+<section id="publicacao" aria-label="Publicação"><div class="pb"><div class="post"><div class="ph"><div class="av">R</div><b>@1921riuler</b><span>Publicação</span></div><div class="car"><div class="trk" tabindex="0"><img src="publicacoes/1_desfalque.png" loading="eager" alt="Quadro 1 de 2 da publicação"><img src="publicacoes/2_ruido.png" loading="lazy" alt="Quadro 2 de 2 da publicação"></div><div class="ct">1/2</div><button class="nv pv" aria-label="Quadro anterior" hidden>‹</button><button class="nv nx" aria-label="Próximo quadro">›</button></div><div class="dots"><i class="on"></i><i class=""></i></div></div><div class="side"><h2>A análise em uma publicação</h2><p class="leg">Quanto vale um titular? Em 1.898 jogos da Série A (2022-2026), o time perde em média 0,10 gol por jogo sem um titular habitual: goleiro -0,21, atacante -0,14, defensor -0,12, meio-campista -0,07. O efeito de cada jogador, porém, não se repete de um ano para o outro (correlação -0,06): o 'insubstituível' individual é quase todo ruído.</p><p class="tags">#futebol #dados #brasileirao</p><p class="dica">Deslize ou use as setas para ver os quadros. Toque na imagem para ampliar.</p></div></div></section>
+<div id="lbx"><img alt=""></div>
+<script>
+(function(){
+ var root=document.getElementById('publicacao'),trk=root.querySelector('.trk'),im=trk.children,n=im.length;
+ var pv=root.querySelector('.pv'),nx=root.querySelector('.nx'),ct=root.querySelector('.ct'),dots=root.querySelectorAll('.dots i');
+ function at(){return Math.round(trk.scrollLeft/trk.clientWidth)}
+ function upd(){var i=at();ct.textContent=(i+1)+'/'+n;dots.forEach(function(d,k){d.classList.toggle('on',k===i)});pv.hidden=i===0;nx.hidden=i===n-1}
+ function go(i){trk.scrollTo({left:i*trk.clientWidth,behavior:'smooth'})}
+ trk.addEventListener('scroll',function(){requestAnimationFrame(upd)});
+ pv.onclick=function(){go(at()-1)};nx.onclick=function(){go(at()+1)};
+ root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(Math.max(0,at()-1));if(e.key==='ArrowRight')go(Math.min(n-1,at()+1))});
+ var lb=document.getElementById('lbx'),li=lb.querySelector('img');
+ Array.prototype.forEach.call(im,function(x){x.onclick=function(){li.src=x.src;li.alt=x.alt;lb.classList.add('on')}});
+ lb.onclick=function(){lb.classList.remove('on')};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+ upd();
+})();
+</script>
+<!--/publicacao-->
+
 
 
 <section class="band">
